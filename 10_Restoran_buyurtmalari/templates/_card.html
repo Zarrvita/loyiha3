@@ -1,0 +1,3 @@
+<div class="dish-line"><h3>{{ item.name }}</h3><span class="dots" aria-hidden="true"></span><strong>{{ item.price_label }}</strong></div>
+<p>{{ item.description }}</p>
+<p class="tags">{% if item.is_spicy %}<span class="tag hot">achchiq</span>{% endif %}<span class="tag">{{ item.cook_minutes }} daqiqa</span>{% if not item.is_available %}<span class="tag off">hozir yo'q</span>{% endif %}</p>

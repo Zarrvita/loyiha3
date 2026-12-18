@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-head">
+  <h1>Bugungi menyu</h1>
+  <p class="note">Restoran menyusi, onlayn buyurtma berish va oshxonada buyurtma holatini kuzatish tizimi. Bu sahifa <b>serverda</b> tayyorlangan (SSR): Django HTML'ni tayyor holda yuboradi.</p>
+</section>
+{% regroup items by category as sections %}
+<div class="menu">
+  {% for section in sections %}
+    <section class="menu-section">
+      <h2>{{ section.grouper.name }}</h2>
+      {% for item in section.list %}
+        <article class="dish">{% include "_card.html" %}</article>
+      {% endfor %}
+    </section>
+  {% empty %}
+    <p class="empty">Hozircha ma'lumot yo'q. <code>python manage.py seed</code> buyrug'ini ishga tushiring.</p>
+  {% endfor %}
+</div>
+{% endblock %}
